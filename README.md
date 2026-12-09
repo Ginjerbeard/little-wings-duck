@@ -92,6 +92,7 @@ That command:
 4. copies the site files,
 5. runs the checks in `scripts/check-duck-pack.mjs`,
 6. checks that the shared parts of this README and the GitHub README match,
+   and stops if it cannot read the GitHub copy,
 7. starts the workflow that refreshes `dist/little-wings-duck.zip`, or prints
    the page where you can start it.
 
