@@ -95,7 +95,8 @@ That command:
    and stops if it cannot read the GitHub copy,
 7. starts the workflow that refreshes `dist/little-wings-duck.zip`, or prints
    the page where you can start it,
-8. says whether the GitHub mirror zip is still the old build.
+8. stops if the GitHub mirror zip is still the old build and no workflow was
+   started.
 
 Foundry can install from two places: the site URL and the GitHub URL. Both need
 the new zip. Deploy the site, then run the workflow **Publish module files** in
