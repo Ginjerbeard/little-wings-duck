@@ -32,6 +32,19 @@ This page is the copy for people whose network blocks the main site.
 The module zip is at
 `https://raw.githubusercontent.com/Ginjerbeard/little-wings-duck/main/dist/little-wings-duck.zip`.
 
+## Install from the zip file
+
+Use this way when the manifest URL does not work.
+
+1. Open the [Releases page](https://github.com/Ginjerbeard/little-wings-duck/releases)
+   and open the release for the version you want.
+2. Download `little-wings-duck.zip` from its **Assets** list.
+3. Extract the zip into your Foundry `Data/modules` folder. The zip holds the
+   module files at its top level, so make the folder name `little-wings-duck`.
+   The result must be `Data/modules/little-wings-duck/module.json`.
+4. Start Foundry, open a D&D 5e world, and turn the module on in
+   **Settings > Manage Modules**.
+
 ## Files in this repo
 
 | Path | What it is |
@@ -47,8 +60,9 @@ The zip comes from the main site:
 https://little-wings-duck-bl76h3.freebuff.site/releases/1.2.0/little-wings-duck.zip
 ```
 
-The workflow in `.github/workflows/duck-dist.yml` copies that zip into `dist/`.
-Run it from the **Actions** tab after a new release, or push to it.
+The workflow in `.github/workflows/duck-dist.yml` copies that zip into `dist/`
+and attaches it to the release for the current version. Run it from the
+**Actions** tab after a new release, or push to it.
 
 ## Use it at the table
 
