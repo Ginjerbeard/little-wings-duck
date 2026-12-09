@@ -64,6 +64,12 @@ The workflow in `.github/workflows/duck-dist.yml` copies that zip into `dist/`
 and attaches it to the release for the current version. Run it from the
 **Actions** tab after a new release, or push to it.
 
+The workflow `.github/workflows/duck-dist.yml` and the script it calls,
+`scripts/patch-zip-manifest.py`, live only in this repo. Change them here.
+
+The PNG art files and the site icons are hand-made, with no generator: a
+change means new files in the same places.
+
 ## Use it at the table
 
 - Drag the duck from the compendium, or run **Place Little Wings Duck**.
