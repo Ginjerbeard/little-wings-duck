@@ -1,7 +1,8 @@
 name: Publish module files
 
 # Foundry needs the module zip in this repo, because some networks block the
-# freebuff.site domain. This job copies the zip from the site into dist/.
+# freebuff.site domain. This job copies the zip from the site into dist/ and
+# puts this repo's manifest inside it, so the update check stays on GitHub.
 on:
   workflow_dispatch:
   push:
@@ -10,6 +11,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: duck-dist
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -30,13 +35,27 @@ jobs:
             sleep 15
           done
           test -s duck.zip
-          magic=$(head -c 2 duck.zip)
-          test "$magic" = "PK"
-          size=$(stat -c%s duck.zip)
+          test "$(head -c 2 duck.zip)" = "PK"
+          echo "downloaded $(stat -c%s duck.zip) bytes"
+
+      - name: Put the GitHub manifest in the zip
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          python3 scripts/patch-zip-manifest.py duck.zip module.json dist/little-wings-duck.zip
+          size=$(stat -c%s dist/little-wings-duck.zip)
           echo "zip size: $size"
           test "$size" -gt 30000
-          mkdir -p dist
-          cp duck.zip dist/little-wings-duck.zip
+          python3 - <<'EOF'
+          import json, zipfile
+          with zipfile.ZipFile('dist/little-wings-duck.zip') as z:
+              names = z.namelist()
+              manifest = json.loads(z.read('module.json'))
+              assert any(n.startswith('packs/duck') for n in names), names
+              assert manifest['id'] == 'little-wings-duck', manifest
+              assert 'raw.githubusercontent.com' in manifest['download'], manifest['download']
+          print('zip holds the module files and the GitHub manifest')
+          EOF
 
       - name: Commit the zip
         run: |
