@@ -1,24 +1,80 @@
-# Little Wings Duck
+# Little Wings Duck (Foundry VTT)
 
-A Foundry VTT module for D&D 5e. It adds the blue duck from the Little wings game as an NPC actor, a handout journal, a compendium pack for each, two macros and an optional setting.
+This module adds the duck from the Little wings game to a Foundry VTT world
+that uses the **D&D 5e** system. It ships:
 
-## Install
+- Compendium pack **Little Wings Duck**: the duck as an NPC actor. Drag it to
+  the Actors tab or onto a scene.
+- Compendium pack **Little Wings Handouts**: the journal with the lore, the stat
+  block and the token notes. Drag it to the Journal tab.
+- Two optional macros. **Place Little Wings Duck** adds the actor with a ring
+  token, puts the token in the middle of the open scene, and adds the handout if
+  the world has none. **Little Wings Duck Handout** opens the handout.
+- One module setting, **Make the handout when the world loads**. It is off by
+  default, so a world load changes nothing unless you turn it on.
 
-Paste this URL in Foundry, Add-on Modules, Install Module, Manifest URL:
+## Install from the manifest URL
+
+This page is the copy for people whose network blocks the main site.
+
+1. Open Foundry and go to **Add-on Modules**.
+2. Click **Install Module**.
+3. Paste this URL in the **Manifest URL** box at the bottom:
+
+   ```
+   https://raw.githubusercontent.com/Ginjerbeard/little-wings-duck/main/module.json
+   ```
+
+4. Click **Install**. Foundry downloads the zip and unpacks it.
+5. Open a world that uses the D&D 5e system and turn the module on in
+   **Settings > Manage Modules**.
+
+The module zip is at
+`https://raw.githubusercontent.com/Ginjerbeard/little-wings-duck/main/dist/little-wings-duck.zip`.
+
+## Files in this repo
+
+| Path | What it is |
+| --- | --- |
+| `module.json` | The manifest. Foundry reads this first. |
+| `dist/little-wings-duck.zip` | The module files that Foundry downloads. |
+| `CHANGELOG.md` | What changed in each version. |
+| `LICENSE` | CC BY 4.0. |
+
+The zip comes from the main site:
 
 ```
-https://little-wings-duck-bl76h3.freebuff.site/module.json
+https://little-wings-duck-bl76h3.freebuff.site/releases/1.2.0/little-wings-duck.zip
 ```
 
-Some home networks block the `freebuff.site` domain and show a warning page from the internet provider. If the URL does not load, open the page on a phone on mobile data, or install from the zip file directly.
+The workflow in `.github/workflows/duck-dist.yml` copies that zip into `dist/`.
+Run it from the **Actions** tab after a new release, or push to it.
 
-## Contents
+## Use it at the table
 
-- **Little Wings Duck** compendium pack: the duck as an NPC (AC 12, passive Perception 13, ring token, beak attack +4 and 1d4 + 2 piercing).
-- **Little Wings Handouts** compendium pack: the journal with lore, stat block and token notes. Players can read it.
-- Macros **Place Little Wings Duck** and **Little Wings Duck Handout**.
-- Setting **Make the handout when the world loads**, off by default.
+- Drag the duck from the compendium, or run **Place Little Wings Duck**.
+- Drag the handout from **Little Wings Handouts** to the Journal tab. Players
+  have Observer permission, so they can read it but cannot change it.
+- The **Beak** attack rolls from the actor sheet: +4 to hit, 1d4 + 2 piercing.
+- Token bar 1 shows hit points. Drag the bar on the token to change them.
+- The token is 1 square. The ring shows the duck art on a sky plate.
+- Each run of the spawn macro makes a new actor. Delete the ones you do not want.
+
+## The stat block
+
+| Field | Value |
+| --- | --- |
+| Type | Beast, unaligned |
+| Armor Class | 12 |
+| Hit Points | 5 (1d6 + 2) |
+| Speed | 10 ft., fly 40 ft., swim 30 ft. |
+| CR | 1/8 |
+| Abilities | STR 6, DEX 14, CON 12, INT 4, WIS 12, CHA 10 |
+| Senses | Passive Perception 13 |
+
+Actions and traits: **Beak** (+4, 1d4 + 2 piercing), **Flap**,
+**Waterproof Down**, **Narrow Gaps**.
 
 ## License
 
-CC BY 4.0.
+CC BY 4.0. See [LICENSE](LICENSE).

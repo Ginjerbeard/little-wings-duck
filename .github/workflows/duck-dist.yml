@@ -1,0 +1,52 @@
+name: Publish module files
+
+# Foundry needs the module zip in this repo, because some networks block the
+# freebuff.site domain. This job copies the zip from the site into dist/.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/duck-dist.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Download the module zip
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./module.json').version")
+          url="https://little-wings-duck-bl76h3.freebuff.site/releases/${version}/little-wings-duck.zip"
+          echo "getting $url"
+          for try in 1 2 3 4 5; do
+            if curl -fsSL --retry 3 --max-time 120 -o duck.zip "$url"; then break; fi
+            echo "try $try failed"
+            sleep 15
+          done
+          test -s duck.zip
+          magic=$(head -c 2 duck.zip)
+          test "$magic" = "PK"
+          size=$(stat -c%s duck.zip)
+          echo "zip size: $size"
+          test "$size" -gt 30000
+          mkdir -p dist
+          cp duck.zip dist/little-wings-duck.zip
+
+      - name: Commit the zip
+        run: |
+          set -euo pipefail
+          git config user.name "duck release bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add dist/little-wings-duck.zip
+          if git diff --cached --quiet; then
+            echo "No change to the zip."
+          else
+            git commit -m "Update the module zip for Foundry download"
+            git push
+          fi

@@ -1,0 +1,58 @@
+{
+  "id": "little-wings-duck",
+  "title": "Little Wings Duck",
+  "description": "Adds the blue duck from the Little wings game as a D&D 5e actor. It ships a compendium pack with the actor, a handout journal pack, and two optional macros.",
+  "version": "1.2.0",
+  "manifest": "https://raw.githubusercontent.com/Ginjerbeard/little-wings-duck/main/module.json",
+  "download": "https://raw.githubusercontent.com/Ginjerbeard/little-wings-duck/main/dist/little-wings-duck.zip",
+  "url": "https://github.com/Ginjerbeard/little-wings-duck",
+  "readme": "https://raw.githubusercontent.com/Ginjerbeard/little-wings-duck/main/README.md",
+  "changelog": "https://raw.githubusercontent.com/Ginjerbeard/little-wings-duck/main/CHANGELOG.md",
+  "license": "https://raw.githubusercontent.com/Ginjerbeard/little-wings-duck/main/LICENSE",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "Little wings",
+      "url": "https://github.com/Ginjerbeard/little-wings-duck"
+    }
+  ],
+  "esmodules": [
+    "scripts/duck.js"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "duck",
+      "label": "Little Wings Duck",
+      "path": "packs/duck",
+      "type": "Actor",
+      "system": "dnd5e"
+    },
+    {
+      "name": "handout",
+      "label": "Little Wings Handouts",
+      "path": "packs/handout",
+      "type": "JournalEntry"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "4.0.0"
+        }
+      }
+    ]
+  }
+}
