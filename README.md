@@ -64,11 +64,14 @@ The workflow in `.github/workflows/duck-dist.yml` copies that zip into `dist/`
 and attaches it to the release for the current version. Run it from the
 **Actions** tab after a new release, or push to it.
 
-The workflow `.github/workflows/duck-dist.yml` and the script it calls,
-`scripts/patch-zip-manifest.py`, live only in this repo. Change them here.
+## Where to change things
 
-The PNG art files and the site icons are hand-made, with no generator: a
-change means new files in the same places.
+The workflow `.github/workflows/duck-dist.yml` and the script it calls,
+`scripts/patch-zip-manifest.py`, live only in the GitHub repo. Change them on
+GitHub.
+
+The PNG art files and the site icons are hand-made, with no generator: a change
+means new files in the same places.
 
 ## Use it at the table
 
@@ -77,7 +80,8 @@ change means new files in the same places.
   have Observer permission, so they can read it but cannot change it.
 - The **Beak** attack rolls from the actor sheet: +4 to hit, 1d4 + 2 piercing.
 - Token bar 1 shows hit points. Drag the bar on the token to change them.
-- The token is 1 square. The ring shows the duck art on a sky plate.
+- The token is 1 square. The ring shows the duck art on a sky plate. Vision is
+  on; turn it off in the token settings if the duck should be blind.
 - Each run of the spawn macro makes a new actor. Delete the ones you do not want.
 
 ## The stat block
@@ -92,8 +96,8 @@ change means new files in the same places.
 | Abilities | STR 6, DEX 14, CON 12, INT 4, WIS 12, CHA 10 |
 | Senses | Passive Perception 13 |
 
-Actions and traits: **Beak** (+4, 1d4 + 2 piercing), **Flap**,
-**Waterproof Down**, **Narrow Gaps**.
+Actions and traits: **Beak** (+4, 1d4 + 2 piercing, rolls from the sheet),
+**Flap**, **Waterproof Down**, **Narrow Gaps**.
 
 ## License
 
