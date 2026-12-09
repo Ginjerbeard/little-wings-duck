@@ -73,6 +73,44 @@ GitHub.
 The PNG art files and the site icons are hand-made, with no generator: a change
 means new files in the same places.
 
+## Build and release
+
+The actor data lives in `scripts/duck-data.js`. The handout text lives in
+`scripts/handout.js`. The pack, the macro and the handout all use those two
+files. To change the duck, edit them and run one command:
+
+```sh
+bun run release
+```
+
+That command:
+
+1. writes `packs-src/duck/duck.json` and `packs-src/handout/handout.json`,
+2. builds both packs in `packs/` with the Foundry CLI,
+3. builds `little-wings-duck.zip` and the site zip under
+   `sites/duck-module/public/releases/<version>/`,
+4. copies the site files,
+5. runs the checks in `scripts/check-duck-pack.mjs`,
+6. checks that the shared parts of this README and the GitHub README match,
+7. starts the workflow that refreshes `dist/little-wings-duck.zip`, or prints
+   the page where you can start it.
+
+Foundry can install from two places: the site URL and the GitHub URL. Both need
+the new zip. Deploy the site, then run the workflow **Publish module files** in
+the GitHub repo (Actions tab). The command prints the link. If `GITHUB_TOKEN`
+is set in the shell, or in the project `.env` file, the command starts the
+workflow for you and stops with an error if GitHub refuses the token.
+
+Close Foundry before you build. Foundry locks the packs while a world is open.
+After the command, deploy the site with the Sites tool. The packs and the zips
+are data, not text. Do not edit them by hand. The PNG art files and the site
+icons are hand-made, with no generator: a change means new files in the same
+places.
+
+The release zip has the module files at its root, with forward slashes, because
+that is what Foundry expects. `little-wings-duck.zip` is wrapped in a folder for
+a manual extract.
+
 ## Use it at the table
 
 - Drag the duck from the compendium, or run **Place Little Wings Duck**.
