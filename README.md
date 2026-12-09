@@ -94,7 +94,8 @@ That command:
 6. checks that the shared parts of this README and the GitHub README match,
    and stops if it cannot read the GitHub copy,
 7. starts the workflow that refreshes `dist/little-wings-duck.zip`, or prints
-   the page where you can start it.
+   the page where you can start it,
+8. says whether the GitHub mirror zip is still the old build.
 
 Foundry can install from two places: the site URL and the GitHub URL. Both need
 the new zip. Deploy the site, then run the workflow **Publish module files** in
